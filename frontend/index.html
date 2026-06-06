@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surplus Food Delivery - NGOs & Restaurants</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🍽️ FoodForNGOs</div>
+        <div class="nav-links">
+            <button onclick="showSection('home')" class="nav-btn">Home</button>
+            <button onclick="showSection('restaurant')" class="nav-btn">Restaurant</button>
+            <button onclick="showSection('ngo')" class="nav-btn">NGO</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+         <div id="home" class="section active">
+            <h1 class="hero-title">Reduce Food Waste, Help NGOs</h1>
+            <p class="hero-subtitle">Connect restaurants with surplus food to nearby NGOs at minimum prices</p>
+             <div class="hero-buttons">
+                <button onclick="showSection('restaurant')" class="btn btn-primary">Register as Restaurant</button>
+                <button onclick="showSection('ngo')" class="btn btn-secondary">Register as NGO</button>
+            </div>
+         </div>
+
+        <!-- Restaurant Section -->
+        <div id="restaurant" class="section">
+            <h2>Restaurant Portal</h2>
+             <div class="form-container">
+                <h3>Register Restaurant</h3>
+                <form id="restaurantForm">
+                    <input type="text" id="restName" placeholder="Restaurant Name" required>
+                    <input type="text" id="restContact" placeholder="Contact Number" required>
+                    <input type="text" id="restLocation" placeholder="Location" required>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+             <div id="restaurantFood" class="form-container">
+                <h3>Add Food Item</h3>
+                <form id="foodForm">
+                    <input type="text" id="foodName" placeholder="Food Name" required>
+                    <input type="number" id="foodQuantity" placeholder="Quantity (kg)" required>
+                    <input type="number" id="foodPrice" placeholder="Price per kg (₹)" required>
+                    <input type="text" id="foodDesc" placeholder="Description">
+                    <input type="datetime" id="foodExpires" placeholder="Expires At" required>
+                    <button type="submit" class="btn btn-primary">Add Food</button>
+                </form>
+                 <h4>Your Food Items</h4>
+                <div id="foodItemsList"></div>
+            </div>
+        </div>
+
+        <!-- NGO Section -->
+        <div id="ngo" class="section">
+            <h2>NGO Portal</h2>
+            <div class="form-container">
+                <h3>Register NGO</h3>
+                <form id="ngoForm">
+                    <input type="text" id="ngoName" placeholder="NGO Name" required>
+                    <input type="text" id="ngoContact" placeholder="Contact Number" required>
+                    <input type="text" id="ngoLocation" placeholder="Location" required>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+            <div class="form-container">
+                <h3>Available Food Items</h3>
+                <button onclick="loadAvailableFood()" class="btn btn-secondary">Refresh Food List</button>
+                <div id="availableFoodList"></div>
+            </div>
+            <div class="form-container">
+                <h3>Your Orders</h3>
+                <button onclick="loadNgoOrders()" class="btn btn-secondary">Refresh Orders</button>
+                <div id="ngoOrdersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
